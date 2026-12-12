@@ -1,0 +1,128 @@
+@import '@fontsource-variable/source-sans-3';
+@import '@fontsource-variable/manrope';
+@import '@fontsource/noto-sans-kannada/400.css';
+@import '@fontsource/noto-sans-kannada/600.css';
+@import '@fontsource/noto-sans-kannada/700.css';
+@import '@fontsource/noto-sans-devanagari/400.css';
+@import '@fontsource/noto-sans-devanagari/600.css';
+@import '@fontsource/noto-sans-devanagari/700.css';
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Source Sans 3 Variable', 'Source Sans 3', 'Noto Sans Kannada', 'Noto Sans Devanagari', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+  --font-display: 'Manrope Variable', 'Manrope', 'Noto Sans Kannada', 'Noto Sans Devanagari', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Surfaces */
+  --color-canvas: #fbfaf9;
+  --color-surface: #ffffff;
+  --color-line: #ece7e8;
+  --color-line-strong: #dcd4d6;
+
+  /* Text */
+  --color-ink: #2a2629;
+  --color-ink-soft: #4a4548;
+  --color-muted: #6e676b;
+
+  /* Blush accent */
+  --color-blush-50: #fdf6f8;
+  --color-blush-100: #f9e4ea;
+  --color-blush-200: #f2ccd7;
+  --color-blush-300: #e6a7ba;
+  --color-rose-600: #b3476c;
+  --color-rose-700: #973a5a;
+  --color-rose-800: #7a2f49;
+
+  /* Status */
+  --color-ok-50: #eef7f1;
+  --color-ok-700: #23683f;
+  --color-warn-50: #fdf6e7;
+  --color-warn-700: #8a5a09;
+  --color-bad-50: #fcefee;
+  --color-bad-700: #a5302a;
+  --color-info-50: #eff4fa;
+  --color-info-700: #2c5582;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  h1, h2, h3, h4 {
+    @apply text-ink;
+    letter-spacing: -0.01em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-rose-600);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-blush-200);
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+  }
+  .card {
+    @apply rounded-lg border border-line bg-surface;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-semibold text-ink;
+  }
+  .input {
+    @apply block w-full rounded-md border border-line-strong bg-surface px-3 py-2.5 text-[15px] text-ink placeholder:text-muted/70
+      focus:border-rose-600 focus:outline-none focus:ring-2 focus:ring-blush-200 disabled:bg-canvas disabled:text-muted;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.08em] text-rose-700;
+  }
+  .link {
+    @apply font-semibold text-rose-700 underline-offset-2 hover:underline;
+  }
+
+  /* Editorial homepage */
+  .editorial-link {
+    @apply inline-flex items-center gap-2 border-b border-ink pb-1 text-[15px] font-semibold text-ink transition-colors hover:border-rose-600 hover:text-rose-700;
+  }
+  .editorial-button {
+    @apply inline-flex items-center gap-3 bg-ink px-7 py-4 text-[15px] font-semibold tracking-wide text-white transition-colors hover:bg-rose-800;
+  }
+  .carousel-btn {
+    @apply grid size-10 place-items-center text-ink-soft transition-colors hover:text-rose-700;
+  }
+  /* Hero slides: the whole composition (image + words) fades as one unit */
+  .hero-slide {
+    opacity: 0;
+    transition: opacity 700ms ease-out;
+  }
+  .hero-slide.is-active { opacity: 1; }
+  .hero-slide .hero-image {
+    transform: scale(1.03);
+    transition: transform 7000ms ease-out;
+  }
+  .hero-slide.is-active .hero-image { transform: none; }
+  .hero-slide .hero-copy {
+    transform: translateY(10px);
+    transition: transform 700ms ease-out;
+  }
+  .hero-slide.is-active .hero-copy { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Kannada and Devanagari hero text (unlayered so it overrides utilities): letter-spacing breaks
+   conjuncts, and words are long, so the display size comes down a step. */
+:lang(kn) .hero-kicker, :lang(mr) .hero-kicker { letter-spacing: 0.02em; font-size: 0.85rem; }
+:lang(kn) .hero-title, :lang(mr) .hero-title { letter-spacing: 0; line-height: 1.28; font-size: clamp(1.7rem, 1rem + 2.2vw, 2.75rem); }
+

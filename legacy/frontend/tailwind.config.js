@@ -1,0 +1,1 @@
+export default { content: ['./index.html', './src/**/*.{ts,tsx}'], theme: { extend: { colors: { rosewash: '#fff7fa', ink: '#292329', rose: '#c95b83', line: '#eee4e8' } } }, plugins: [] }
